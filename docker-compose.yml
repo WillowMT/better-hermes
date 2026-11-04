@@ -5,7 +5,6 @@ services:
       dockerfile: Dockerfile
       args:
         HERMES_VERSION: ${HERMES_VERSION:-v2026.7.20}
-        DSH_VERSION: ${DSH_VERSION:-0.2.1-rc.5}
     image: better-hermes:${HERMES_VERSION:-v2026.7.20}
     restart: unless-stopped
     command: gateway run
@@ -22,7 +21,6 @@ services:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
       - TELEGRAM_ALLOWED_USERS=${TELEGRAM_ALLOWED_USERS}
       - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
-      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - TELEGRAM_HOME_CHANNEL=${TELEGRAM_ALLOWED_USERS}
       - VERCEL_TOKEN=${VERCEL_TOKEN}
       - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}

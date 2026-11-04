@@ -4,10 +4,6 @@
 ARG HERMES_VERSION=v2026.7.20
 FROM nousresearch/hermes-agent:${HERMES_VERSION}
 
-# DeepSeek Harness CLI and the pnpm release used by its profile/plugin manager.
-ARG DSH_VERSION=0.2.1-rc.5
-ARG PNPM_VERSION=11.28.9
-
 # Fail fast if the base image is missing Telegram deps (common cause of silent gateway failures).
 RUN /opt/hermes/.venv/bin/python -c "import telegram; print('python-telegram-bot', telegram.__version__)"
 
@@ -49,26 +45,6 @@ RUN curl -fsSL https://bws.bitwarden.com/install | sh \
 RUN curl -fsSL https://ntn.dev | bash \
     && command -v ntn >/dev/null \
     && ntn --version
-
-# pnpm — required by `dsh plugin` and the dsh Web plugin manager
-RUN npm install -g --prefix /usr/local --cache /tmp/npm-cache "pnpm@${PNPM_VERSION}" \
-    && command -v pnpm >/dev/null \
-    && pnpm --version \
-    && rm -rf /tmp/npm-cache
-
-# DeepSeek Harness CLI — `dsh` profiles, headless jobs, and the Web surface.
-# npm 12 blocks dependency lifecycle scripts unless allowlisted; approve the
-# native/helper packages dsh needs, then fail the build if the launcher is broken.
-RUN npm install -g --prefix /usr/local --cache /tmp/npm-cache \
-        --allow-scripts=node-pty,koffi,sharp,protobufjs,@google/genai,@deepseek-ai/dsh-subprocess-local \
-        "@deepseek-ai/dsh@${DSH_VERSION}" \
-    && command -v dsh >/dev/null \
-    && dsh --version \
-    && DSH_HOME=/tmp/dsh-smoke dsh --profile headless --help >/dev/null \
-    && rm -rf /tmp/npm-cache /tmp/dsh-smoke
-
-# Keep dsh profiles, sessions, and credentials on the persistent data volume.
-ENV DSH_HOME=/opt/data/.dsh
 
 # Wrangler is used via `npx wrangler` (not installed globally); npm 12 caches
 # it under HOME on the persisted data volume.
