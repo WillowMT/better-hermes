@@ -9,6 +9,7 @@
 - `better-hermes` extends `nousresearch/hermes-agent`; default base tag is `v2026.7.20` via `HERMES_VERSION` in `.env`.
 - `/opt/hermes` is read-only at runtime (`HERMES_DISABLE_LAZY_INSTALLS=1`); Python optional dependencies must be baked into the image.
 - Persistent Hermes state lives on `/opt/data`; `scripts/load-data-env.sh` sources `/opt/data/.env` via `BASH_ENV`, `/etc/profile.d`, and the `hermes` user `.bashrc`.
+- `scripts/load-data-env.sh` puts the sandbox home's CLI bin dirs (`.npm-global/bin`, `.local/bin`, `.bun/bin`, `.deno/bin`, `.cargo/bin`) on `PATH`, so user-installed CLIs work by short name in login and non-interactive shells.
 - Hermes terminal home isolation sets `HOME=/opt/data/home` while `HERMES_HOME=/opt/data`; tool dirs like `.wrangler`, `.config/bws`, `.bws`, and `.config/21st` symlink to canonical paths under `/opt/data`.
 - `docker-compose.yml` passes tokens/secrets from the host `.env` (including `BWS_ACCESS_TOKEN`); `.env.example` documents expected variables.
 - Baked-in CLIs include gh, `ntn`, 21st (`21st`, installed under `/usr/local`), Bitwarden Secrets Manager (`bws`), PostgreSQL client (`pg_dumpall`, `pg_dump`, `psql`), zip/unzip, nano, `uv`, and the Python packages faster-whisper and exa-py; Wrangler runs via `npx wrangler` instead of a global install.

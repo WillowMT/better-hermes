@@ -14,6 +14,21 @@ fi
 _hermes_data="${HERMES_REAL_HOME:-${HERMES_HOME:-/opt/data}}"
 _sandbox_home="$_hermes_data/home"
 
+# Make per-user CLI install locations resolvable by short name in every shell.
+# Covers npm/pnpm global installs, pip/uv/pipx tools, bun, deno, and cargo.
+_add_path() {
+  case ":${PATH:-}:" in
+    *":$1:"*) ;;
+    *) PATH="$1:${PATH:-}" ;;
+  esac
+}
+_add_path "$_sandbox_home/.npm-global/bin"
+_add_path "$_sandbox_home/.local/bin"
+_add_path "$_sandbox_home/.bun/bin"
+_add_path "$_sandbox_home/.deno/bin"
+_add_path "$_sandbox_home/.cargo/bin"
+export PATH
+
 # wrangler — OAuth/config under ~/.wrangler; persist on the Hermes data volume
 _wrangler_dir="$_hermes_data/.wrangler"
 mkdir -p "$_wrangler_dir" 2>/dev/null || true
