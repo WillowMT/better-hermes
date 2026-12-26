@@ -37,3 +37,13 @@ if [ -n "${HOME:-}" ] && [ "$HOME" = "$_sandbox_home" ]; then
     ln -sf "$_bws_dot" "$_sandbox_bws_dot" 2>/dev/null || true
   fi
 fi
+
+# 21st CLI — login/config under ~/.config/21st, persisted on the Hermes data volume
+_21st_config="$_hermes_data/.config/21st"
+mkdir -p "$_21st_config" 2>/dev/null || true
+if [ -n "${HOME:-}" ] && [ "$HOME" = "$_sandbox_home" ]; then
+  mkdir -p "$_hermes_data/home/.config" 2>/dev/null || true
+  if [ ! -e "$_hermes_data/home/.config/21st" ]; then
+    ln -sf "$_21st_config" "$_hermes_data/home/.config/21st" 2>/dev/null || true
+  fi
+fi

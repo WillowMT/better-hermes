@@ -46,6 +46,15 @@ RUN curl -fsSL https://ntn.dev | bash \
     && command -v ntn >/dev/null \
     && ntn --version
 
+# 21st CLI — components, themes, and design tooling (`21st`)
+# Installed under /usr/local so it is on PATH for every user and shell.
+ARG TWENTYFIRST_CLI_VERSION=2.0.8
+RUN npm install -g --prefix /usr/local --cache /tmp/npm-cache \
+        "@21st-dev/cli@${TWENTYFIRST_CLI_VERSION}" \
+    && command -v 21st >/dev/null \
+    && 21st --version \
+    && rm -rf /tmp/npm-cache
+
 # Wrangler is used via `npx wrangler` (not installed globally); npm 12 caches
 # it under HOME on the persisted data volume.
 
