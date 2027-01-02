@@ -55,6 +55,16 @@ RUN npm install -g --prefix /usr/local --cache /tmp/npm-cache \
     && 21st --version \
     && rm -rf /tmp/npm-cache
 
+# Shared CLIs: install pinned versions into the root-owned image prefix.
+ARG TERMIX_CLI_VERSION=1.4.0
+ARG DOKPLOY_CLI_VERSION=0.30.7
+RUN npm install -g --prefix /usr/local --cache /tmp/npm-cache \
+        "@termix-ssh/cli@${TERMIX_CLI_VERSION}" \
+        "@dokploy/cli@${DOKPLOY_CLI_VERSION}" \
+    && /usr/local/bin/termix --version \
+    && /usr/local/bin/dokploy --help >/dev/null \
+    && rm -rf /tmp/npm-cache
+
 # Wrangler is used via `npx wrangler` (not installed globally); npm 12 caches
 # it under HOME on the persisted data volume.
 
